@@ -11,6 +11,8 @@ import Floating, { FloatingElement } from "@/components/ui/parallax-floating";
 import { TextRotate } from "@/components/ui/text-rotate";
 import { AuroraBackground } from "@/components/ui/aurora-background";
 import { FooterSection } from "@/components/ui/footer-section";
+import { CalendlyLink, ContactButton, ContactOptions } from "@/components/ui/contact-options"
+import { WhatsAppIcon } from "@/components/ui/contact-brand-icons"
 import {
   Code2, PenTool, Layers, Type, Palette,
   MousePointer2, LayoutTemplate, Zap, Smartphone, Globe,
@@ -60,9 +62,9 @@ function Nav() {
 
         {/* Desktop right */}
         <div className="hidden md:flex mobile-landscape:hidden items-center gap-4">
-          <a href="https://wa.me/60199195314?text=Hi%2C%20I%27m%20interested%20in%20a%20landing%20page" target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { location: "nav_desktop" })} className="whatsapp-glow text-sm font-medium bg-[#25D366] text-white px-5 py-2.5 rounded-full hover:opacity-85 transition-opacity">
+          <ContactButton whatsappHref="https://wa.me/60199195314?text=Hi%2C%20I%27m%20interested%20in%20a%20landing%20page" location="nav_desktop" className="text-sm font-medium bg-[var(--color-blue)] text-white px-5 py-2.5 rounded-full hover:opacity-85 transition-opacity">
             {t.nav.getInTouch}
-          </a>
+          </ContactButton>
           <div className="relative">
             <button
               onClick={() => setOpen(o => !o)}
@@ -82,7 +84,7 @@ function Nav() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96, y: -6 }}
                   transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute top-[calc(100%+8px)] right-0 w-52 bg-white neo-card overflow-hidden z-[60]"
+                  className="absolute top-[calc(100%+8px)] right-0 w-64 max-w-[calc(100vw_-_3rem)] bg-white neo-card overflow-hidden z-[60]"
                 >
                   <div className="py-1.5">
                     {NAV_LINKS.map(([href, label]) => (
@@ -102,6 +104,9 @@ function Nav() {
                       className="block text-[14px] font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] hover:bg-[var(--color-surface)] px-4 py-2.5 transition-colors">
                       {t.nav.portfolio}
                     </Link>
+                    <div className="mt-1 border-t border-[var(--color-border)] p-2.5">
+                      <ContactOptions location="nav_menu" onChoose={close} />
+                    </div>
                   </div>
                 </motion.div>
               )}
@@ -111,10 +116,10 @@ function Nav() {
 
         {/* Mobile right: CTA + burger */}
         <div className="flex md:hidden mobile-landscape:flex items-center gap-2">
-          <a href="https://wa.me/60199195314?text=Hi%2C%20I%27m%20interested%20in%20a%20landing%20page" target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp_click", { location: "nav_mobile" })} className="whatsapp-glow text-sm mobile-landscape:text-xs font-medium bg-[#25D366] text-white px-4 mobile-landscape:px-3 py-2 mobile-landscape:py-1.5 rounded-full hover:opacity-85 transition-opacity">
+          <ContactButton whatsappHref="https://wa.me/60199195314?text=Hi%2C%20I%27m%20interested%20in%20a%20landing%20page" location="nav_mobile" className="text-sm mobile-landscape:text-xs font-medium bg-[var(--color-blue)] text-white px-4 mobile-landscape:px-3 py-2 mobile-landscape:py-1.5 rounded-full hover:opacity-85 transition-opacity">
             <span className="mobile-landscape:hidden">{t.nav.getInTouch}</span>
             <span className="hidden mobile-landscape:inline">{t.nav.chat}</span>
-          </a>
+          </ContactButton>
           <div className="relative">
             <button
               onClick={() => setOpen(o => !o)}
@@ -134,7 +139,7 @@ function Nav() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96, y: -6 }}
                   transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute top-[calc(100%+8px)] right-0 w-52 bg-white neo-card overflow-hidden z-[60]"
+                  className="absolute top-[calc(100%+8px)] right-0 w-64 max-w-[calc(100vw_-_3rem)] bg-white neo-card overflow-hidden z-[60]"
                 >
                   <div className="py-1.5">
                     {NAV_LINKS.map(([href, label]) => (
@@ -154,6 +159,9 @@ function Nav() {
                       className="block text-[14px] font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] hover:bg-[var(--color-surface)] px-4 py-2.5 transition-colors">
                       {t.nav.portfolio}
                     </Link>
+                    <div className="mt-1 border-t border-[var(--color-border)] p-2.5">
+                      <ContactOptions location="nav_menu" onChoose={close} />
+                    </div>
                   </div>
                 </motion.div>
               )}
@@ -320,16 +328,14 @@ function Hero({
           className="flex flex-wrap items-center justify-center gap-3 mb-4"
           initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.46, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          <a
-            href="https://wa.me/60199195314?text=Hi%2C%20I%27m%20interested%20in%20a%20landing%20page"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track("whatsapp_click", { location: "hero_primary" })}
-            className="whatsapp-glow inline-flex items-center gap-2 bg-[#25D366] text-white text-[15px] font-medium px-6 py-3 rounded-full hover:opacity-85 hover:-translate-y-px transition-all"
+          <ContactButton
+            whatsappHref="https://wa.me/60199195314?text=Hi%2C%20I%27m%20interested%20in%20a%20landing%20page"
+            location="hero_primary"
+            className="inline-flex items-center gap-2 bg-[var(--color-blue)] text-white text-[15px] font-medium px-6 py-3 rounded-full hover:opacity-85 hover:-translate-y-px transition-all"
           >
             {t.hero.primaryCta}
             <ArrowRight />
-          </a>
+          </ContactButton>
           <Link
             href="/portfolio"
             className="inline-flex items-center text-[15px] font-medium px-6 py-3 rounded-full border border-[var(--color-border)] hover:border-[var(--color-ink)] transition-colors"
@@ -734,15 +740,13 @@ function Pricing() {
             Compare full package details
             <ArrowRight />
           </Link>
-          <a
-            href="https://wa.me/60199195314?text=Hi%2C%20I%27m%20not%20sure%20which%20website%20package%20fits%20my%20business"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track("whatsapp_click", { location: "package_help_home" })}
+          <ContactButton
+            whatsappHref="https://wa.me/60199195314?text=Hi%2C%20I%27m%20not%20sure%20which%20website%20package%20fits%20my%20business"
+            location="package_help_home"
             className="inline-flex items-center justify-center gap-2 text-[14px] font-medium border-2 border-[var(--color-ink)] text-[var(--color-ink)] px-6 py-[10px] rounded-full"
           >
             Help me choose
-          </a>
+          </ContactButton>
         </FadeUp>
 
         <EnquiryDemo />
@@ -769,29 +773,25 @@ function OtherNeeds() {
               <p className="text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--color-blue)] mb-2">My current website needs improvement</p>
               <h3 className="font-serif text-[24px] tracking-tight mb-3">Get a free 5-point website review</h3>
               <p className="text-[14px] text-[var(--color-ink-muted)] leading-[1.7] mb-5">Get five practical recommendations to improve your current website within 2 working days.</p>
-              <a
-                href="https://wa.me/60199195314?text=Hi%2C%20I%27d%20like%20a%20free%20review%20of%20my%20current%20website"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => track("whatsapp_click", { location: "free_review_home" })}
+              <ContactButton
+                whatsappHref="https://wa.me/60199195314?text=Hi%2C%20I%27d%20like%20a%20free%20review%20of%20my%20current%20website"
+                location="free_review_home"
                 className="mt-auto self-start inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--color-blue)] hover:underline"
               >
                 Get my free review <ArrowRight />
-              </a>
+              </ContactButton>
             </div>
             <div className="p-6 md:p-8 flex h-full flex-col">
               <p className="text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--color-blue)] mb-2">E-commerce or custom requirements</p>
               <h3 className="font-serif text-[24px] tracking-tight mb-3">Request a custom quote</h3>
               <p className="text-[14px] text-[var(--color-ink-muted)] leading-[1.7] mb-5">For online stores, booking systems, multilingual websites, and custom requirements.</p>
-              <a
-                href={`https://wa.me/60199195314?text=${encodeURIComponent("Hi, I'd like to discuss a custom website project")}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => track("whatsapp_click", { location: "custom_quote_home" })}
+              <ContactButton
+                whatsappHref={`https://wa.me/60199195314?text=${encodeURIComponent("Hi, I'd like to discuss a custom website project")}`}
+                location="custom_quote_home"
                 className="mt-auto self-start inline-flex items-center gap-1.5 text-[13px] font-semibold text-[var(--color-blue)] hover:underline"
               >
                 Discuss my project <ArrowRight />
-              </a>
+              </ContactButton>
             </div>
           </div>
         </FadeUp>
@@ -931,10 +931,10 @@ function ContactForm() {
         type="button"
         onClick={() => canSubmit && submit()}
         disabled={!canSubmit}
-        className="w-full whatsapp-glow flex items-center justify-center gap-2 bg-[#25D366] text-white text-[15px] font-semibold py-3.5 rounded-full hover:opacity-85 transition-all disabled:opacity-25 disabled:cursor-not-allowed"
+        className="w-full whatsapp-glow flex items-center justify-center gap-2 bg-[#25D366] text-[#10331d] text-[15px] font-semibold py-3.5 rounded-full hover:opacity-85 transition-all disabled:opacity-25 disabled:cursor-not-allowed"
       >
+        <WhatsAppIcon className="size-5 shrink-0" />
         Send via WhatsApp
-        <ArrowRight />
       </button>
 
       <p className="text-[12px] text-white/25 text-center pt-1">
@@ -960,6 +960,12 @@ function CtaSection() {
           <p className="text-[15px] text-white/45">
             {t.cta.subheading}
           </p>
+          <CalendlyLink
+            location="contact_section"
+            className="mt-5 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/40 px-5 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            Book a call on Calendly <span aria-hidden="true">↗</span>
+          </CalendlyLink>
         </FadeUp>
         <FadeUp delay={0.1}>
         <ContactForm />

@@ -2,8 +2,8 @@
 
 import Link from "next/link"
 import { motion } from "motion/react"
-import { track } from "@vercel/analytics"
 import { FooterSection } from "@/components/ui/footer-section"
+import { ContactButton } from "@/components/ui/contact-options"
 
 function ChevronLeft() {
   return (
@@ -144,15 +144,13 @@ export default function PricingPage() {
           >
             <ChevronLeft /> Back to home
           </Link>
-          <a
-            href="https://wa.me/60199195314?text=Hi%2C%20I%27m%20interested%20in%20a%20website"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track("whatsapp_click", { location: "nav_pricing" })}
-            className="whatsapp-glow text-sm font-medium bg-[#25D366] text-white px-[18px] py-[9px] rounded-full hover:opacity-85 transition-opacity"
+          <ContactButton
+            whatsappHref="https://wa.me/60199195314?text=Hi%2C%20I%27m%20interested%20in%20a%20website"
+            location="nav_pricing"
+            className="text-sm font-medium bg-[var(--color-blue)] text-white px-[18px] py-[9px] rounded-full hover:opacity-85 transition-opacity"
           >
             Get started
-          </a>
+          </ContactButton>
         </div>
       </nav>
 
@@ -178,24 +176,20 @@ export default function PricingPage() {
             <SectionHeading eyebrow="" title="What do you need" accent="your website to do?" />
             <ScopeGrid items={plans} />
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-5">
-              <a
-                href="https://wa.me/60199195314?text=Hi%2C%20I%27m%20not%20sure%20which%20website%20package%20fits%20my%20business"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => track("whatsapp_click", { location: "package_help_pricing" })}
+              <ContactButton
+                whatsappHref="https://wa.me/60199195314?text=Hi%2C%20I%27m%20not%20sure%20which%20website%20package%20fits%20my%20business"
+                location="package_help_pricing"
                 className="inline-flex items-center justify-center gap-2 text-[13px] font-medium bg-[var(--color-ink)] text-white px-5 py-2.5 rounded-full"
               >
                 Help me choose <ArrowRight />
-              </a>
-              <a
-                href="https://wa.me/60199195314?text=Hi%2C%20I%27m%20ready%20to%20start%20a%20website%20project"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => track("whatsapp_click", { location: "package_start_pricing" })}
+              </ContactButton>
+              <ContactButton
+                whatsappHref="https://wa.me/60199195314?text=Hi%2C%20I%27m%20ready%20to%20start%20a%20website%20project"
+                location="package_start_pricing"
                 className="inline-flex items-center justify-center gap-2 text-[13px] font-medium border-2 border-[var(--color-ink)] text-[var(--color-ink)] px-5 py-2 rounded-full"
               >
                 Start a project
-              </a>
+              </ContactButton>
             </div>
 
             {/* All-plans inclusions */}
@@ -245,15 +239,13 @@ export default function PricingPage() {
                 </div>
               </div>
               <div className="text-center mt-6">
-                <a
-                  href="https://wa.me/60199195314?text=Hi%2C%20I%27d%20like%20to%20ask%20about%20a%20Website%20Care%20Plan"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => track("whatsapp_click", { location: "website_care_pricing" })}
+                <ContactButton
+                  whatsappHref="https://wa.me/60199195314?text=Hi%2C%20I%27d%20like%20to%20ask%20about%20a%20Website%20Care%20Plan"
+                  location="website_care_pricing"
                   className="inline-flex items-center gap-2 text-[13px] font-medium bg-[var(--color-ink)] text-white px-5 py-2.5 rounded-full"
                 >
                   Ask about website care <ArrowRight />
-                </a>
+                </ContactButton>
               </div>
             </div>
 
@@ -275,19 +267,15 @@ export default function PricingPage() {
                     <p className="text-[14px] text-[var(--color-ink-muted)] leading-[1.7] mb-5">
                       {service.desc}
                     </p>
-                    <motion.a
-                      href={`https://wa.me/60199195314?text=${encodeURIComponent(service.waMsg)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => track("whatsapp_click", { location: service.trackLocation, package: service.name })}
-                      whileHover={{ scale: 1.03, y: -2 }}
-                      whileTap={{ scale: 0.97 }}
-                      transition={{ type: "spring", stiffness: 380, damping: 22 }}
+                    <ContactButton
+                      whatsappHref={`https://wa.me/60199195314?text=${encodeURIComponent(service.waMsg)}`}
+                      location={service.trackLocation}
+                      packageName={service.name}
                       className="inline-flex items-center gap-2 text-[13px] font-medium bg-[var(--color-ink)] text-white px-5 py-2.5 rounded-full whitespace-nowrap"
                     >
                       {service.cta}
                       <ArrowRight />
-                    </motion.a>
+                    </ContactButton>
                   </motion.div>
                 ))}
               </div>

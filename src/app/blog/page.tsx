@@ -2,7 +2,7 @@ import Link from "next/link"
 import type { Metadata } from "next"
 import { getAllPosts } from "@/lib/posts"
 import { FooterSection } from "@/components/ui/footer-section"
-import { WhatsAppLink } from "@/components/ui/whatsapp-link"
+import { ContactButton } from "@/components/ui/contact-options"
 
 export const metadata: Metadata = {
   title: "Blog — vnbuildr | Website Design & SEO for Malaysian SMEs",
@@ -66,13 +66,13 @@ export default function BlogIndexPage() {
           >
             <ChevronLeft /> Back to home
           </Link>
-          <WhatsAppLink
-            href="https://wa.me/60199195314?text=Hi%2C%20I%27m%20interested%20in%20a%20website"
+          <ContactButton
+            whatsappHref="https://wa.me/60199195314?text=Hi%2C%20I%27m%20interested%20in%20a%20website"
             location="nav_blog"
-            className="whatsapp-glow text-sm font-medium bg-[#25D366] text-white px-[18px] py-[9px] rounded-full hover:opacity-85 transition-opacity"
+            className="text-sm font-medium bg-[var(--color-blue)] text-white px-[18px] py-[9px] rounded-full hover:opacity-85 transition-opacity"
           >
             Get started
-          </WhatsAppLink>
+          </ContactButton>
         </div>
       </nav>
 

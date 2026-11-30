@@ -4,8 +4,8 @@ import Link from "next/link"
 import Image from "next/image"
 import { useState, useRef } from "react"
 import { motion, AnimatePresence } from "motion/react"
-import { track } from "@vercel/analytics"
 import { FooterSection } from "@/components/ui/footer-section"
+import { ContactButton } from "@/components/ui/contact-options"
 
 // ─── Project data ─────────────────────────────────────────────────────────────
 const projects = [
@@ -290,15 +290,13 @@ export default function PortfolioPage() {
           >
             <ChevronLeft /> Back to home
           </Link>
-          <a
-            href="https://wa.me/60199195314?text=Hi%2C%20I%27m%20interested%20in%20a%20landing%20page"
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track("whatsapp_click", { location: "nav_portfolio" })}
-            className="whatsapp-glow text-sm font-medium bg-[#25D366] text-white px-[18px] py-[9px] rounded-full hover:opacity-85 transition-opacity"
+          <ContactButton
+            whatsappHref="https://wa.me/60199195314?text=Hi%2C%20I%27m%20interested%20in%20a%20landing%20page"
+            location="nav_portfolio"
+            className="text-sm font-medium bg-[var(--color-blue)] text-white px-[18px] py-[9px] rounded-full hover:opacity-85 transition-opacity"
           >
             Get started
-          </a>
+          </ContactButton>
         </div>
       </nav>
 
@@ -413,15 +411,13 @@ export default function PortfolioPage() {
             <h2 className="font-serif text-[clamp(28px,4vw,50px)] font-normal tracking-tight mb-6">
               Let&apos;s build your page next.
             </h2>
-            <a
-              href="https://wa.me/60199195314?text=Hi%2C%20I%27m%20interested%20in%20a%20landing%20page"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track("whatsapp_click", { location: "final_cta_portfolio" })}
-              className="whatsapp-glow inline-flex items-center gap-2 bg-[#25D366] text-white text-[15px] font-medium px-8 py-3.5 rounded-full hover:opacity-85 transition-opacity"
+            <ContactButton
+              whatsappHref="https://wa.me/60199195314?text=Hi%2C%20I%27m%20interested%20in%20a%20landing%20page"
+              location="final_cta_portfolio"
+              className="inline-flex items-center gap-2 bg-[var(--color-blue)] text-white text-[15px] font-medium px-8 py-3.5 rounded-full hover:opacity-85 transition-opacity"
             >
-              Chat on WhatsApp
-            </a>
+              Discuss my project
+            </ContactButton>
           </motion.div>
         </section>
       </main>

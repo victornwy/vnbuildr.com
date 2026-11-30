@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getAllPosts, getPostBySlug } from "@/lib/posts"
 import { FooterSection } from "@/components/ui/footer-section"
-import { WhatsAppLink } from "@/components/ui/whatsapp-link"
+import { ContactButton } from "@/components/ui/contact-options"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -112,13 +112,13 @@ export default async function BlogPostPage({ params }: Props) {
           >
             <ChevronLeft /> Back to blog
           </Link>
-          <WhatsAppLink
-            href="https://wa.me/60199195314?text=Hi%2C%20I%27m%20interested%20in%20a%20website"
+          <ContactButton
+            whatsappHref="https://wa.me/60199195314?text=Hi%2C%20I%27m%20interested%20in%20a%20website"
             location="nav_blog_post"
-            className="whatsapp-glow text-sm font-medium bg-[#25D366] text-white px-[18px] py-[9px] rounded-full hover:opacity-85 transition-opacity"
+            className="text-sm font-medium bg-[var(--color-blue)] text-white px-[18px] py-[9px] rounded-full hover:opacity-85 transition-opacity"
           >
             Get started
-          </WhatsAppLink>
+          </ContactButton>
         </div>
       </nav>
 

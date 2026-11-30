@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { track } from '@vercel/analytics';
 import { scrollToSection } from '@/lib/scroll';
+import { CALENDLY_URL } from '@/components/ui/contact-options';
+import { CalendlyIcon, WhatsAppIcon } from '@/components/ui/contact-brand-icons';
 // Social brand SVGs (lucide-react doesn't include brand icons)
 function IconInstagram({ className }: { className?: string }) {
   return (
@@ -73,7 +75,9 @@ const footerSections: FooterSection[] = [
         title:    'WhatsApp',
         href:     'https://wa.me/60199195314?text=Hi%2C%20I%27m%20interested%20in%20a%20landing%20page',
         external: true,
+        icon:     WhatsAppIcon,
       },
+      { title: 'Book on Calendly', href: CALENDLY_URL, external: true, icon: CalendlyIcon },
       {
         title:    'hello@vnbuildr.com',
         href:     'mailto:hello@vnbuildr.com',
@@ -98,6 +102,10 @@ export function FooterSection() {
   const handleLinkClick = (link: FooterLink) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (link.href.includes('wa.me')) {
       track('whatsapp_click', { location: 'footer' });
+      return;
+    }
+    if (link.href === CALENDLY_URL) {
+      track('calendly_click', { location: 'footer' });
       return;
     }
     const hashIndex = link.href.indexOf('#');
