@@ -240,7 +240,7 @@ function ProjectCard({ project, priority = false }: { project: typeof projects[0
       <div className="p-4 md:p-5 border-t border-[var(--color-border)] flex flex-1 flex-col">
         <div className="flex items-start justify-between gap-2 mb-2">
           <h3 className="font-serif text-[15px] font-normal tracking-tight leading-snug">{project.name}</h3>
-          <span className="text-[8px] font-bold tracking-[0.05em] uppercase px-1.5 py-0.5 rounded border border-[var(--color-ink)] text-[var(--color-ink)] leading-tight text-center">
+          <span className="text-[8px] font-bold tracking-[0.05em] uppercase px-1.5 py-0.5 rounded-lg border border-[var(--color-ink)] text-[var(--color-ink)] leading-tight text-center">
             {project.category}
           </span>
         </div>
@@ -340,7 +340,7 @@ export default function PortfolioPage() {
                 <button
                   key={cat}
                   onClick={() => setActiveFilter(cat)}
-                  className={`text-[12px] font-semibold tracking-wide px-3.5 py-1.5 rounded border-2 transition-all duration-150 ${
+                  className={`text-[12px] font-semibold tracking-wide px-3.5 py-1.5 rounded-[var(--radius-control)] border-2 transition-all duration-150 ${
                     activeFilter === cat
                       ? "bg-[var(--color-ink)] text-white border-[var(--color-ink)]"
                       : "bg-white text-[var(--color-ink-muted)] border-[var(--color-border)] hover:border-[var(--color-ink)] hover:text-[var(--color-ink)]"

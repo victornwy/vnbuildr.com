@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect, createContext, useContext } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, LayoutGroup, AnimatePresence } from "motion/react";
+import { motion, LayoutGroup, AnimatePresence, MotionConfig, useInView, useReducedMotion } from "motion/react";
 import { track } from "@vercel/analytics";
 import { translations } from "@/lib/i18n";
 import { scrollToSection } from "@/lib/scroll";
@@ -16,34 +16,9 @@ import {
   MousePointer2, LayoutTemplate, Zap, Smartphone, Globe,
 } from "lucide-react";
 
-// ─── Animation toggle context ─────────────────────────────────────────────────
-const AnimContext = createContext<{ on: boolean; set: (v: boolean) => void }>({
-  on: true,
-  set: () => {},
-})
-
 const useT = () => translations
 
-function AnimToggle({ on, set }: { on: boolean; set: (v: boolean) => void }) {
-  return (
-    <div className="flex items-center gap-2.5 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-full px-3 py-1.5">
-      <span className={`text-[11px] font-semibold tracking-wide transition-colors duration-200 ${!on ? "text-[var(--color-ink)]" : "text-[var(--color-ink-muted)]"}`}>Static</span>
-      <button
-        role="switch"
-        aria-checked={on}
-        onClick={() => set(!on)}
-        className={`relative inline-flex items-center w-10 h-[22px] shrink-0 rounded-full border-2 border-[var(--color-ink)] shadow-[2px_2px_0_var(--color-ink)] cursor-pointer transition-colors duration-200 ${on ? "bg-[var(--color-ink)]" : "bg-white"}`}
-        aria-label={on ? "Switch to static mode" : "Switch to React mode"}
-      >
-        <span className={`block h-[14px] w-[14px] rounded-full border border-[var(--color-ink)] transition-transform duration-200 ${on ? "translate-x-[19px] bg-white" : "translate-x-[1px] bg-[var(--color-ink)]"}`} />
-      </button>
-      <span className={`text-[11px] font-semibold tracking-wide transition-colors duration-200 ${on ? "text-[var(--color-blue)]" : "text-[var(--color-ink-muted)]"}`}>React</span>
-    </div>
-  )
-}
-
 function Nav() {
-  const { on, set } = useContext(AnimContext)
   const t = useT()
   const [open, setOpen] = useState(false)
   const [navScrollY, setNavScrollY] = useState(0)
@@ -93,7 +68,7 @@ function Nav() {
               onClick={() => setOpen(o => !o)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="w-9 h-9 flex flex-col items-center justify-center gap-[5px] rounded border-2 border-[var(--color-ink)] shadow-[2px_2px_0_var(--color-ink)] bg-white shrink-0"
+              className="w-9 h-9 flex flex-col items-center justify-center gap-[5px] rounded-[var(--radius-control)] border-2 border-[var(--color-ink)] shadow-[2px_2px_0_var(--color-ink)] bg-white shrink-0"
             >
               <motion.span animate={open ? { rotate: 45, y: 7 }  : { rotate: 0, y: 0 }}  transition={{ duration: 0.2 }} className="block w-[15px] h-[1.5px] bg-[var(--color-ink)] rounded-full origin-center" />
               <motion.span animate={open ? { opacity: 0 }        : { opacity: 1 }}        transition={{ duration: 0.15 }} className="block w-[15px] h-[1.5px] bg-[var(--color-ink)] rounded-full" />
@@ -127,10 +102,6 @@ function Nav() {
                       className="block text-[14px] font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] hover:bg-[var(--color-surface)] px-4 py-2.5 transition-colors">
                       {t.nav.portfolio}
                     </Link>
-                    <div className="border-t border-[var(--color-border)] mt-1 px-4 pt-2.5 pb-3">
-                      <span className="text-[10px] font-semibold text-[var(--color-ink-muted)] uppercase tracking-wider block mb-2">{t.nav.animation}</span>
-                      <AnimToggle on={on} set={set} />
-                    </div>
                   </div>
                 </motion.div>
               )}
@@ -149,7 +120,7 @@ function Nav() {
               onClick={() => setOpen(o => !o)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="w-9 h-9 flex flex-col items-center justify-center gap-[5px] rounded border-2 border-[var(--color-ink)] shadow-[2px_2px_0_var(--color-ink)] bg-white shrink-0"
+              className="w-9 h-9 flex flex-col items-center justify-center gap-[5px] rounded-[var(--radius-control)] border-2 border-[var(--color-ink)] shadow-[2px_2px_0_var(--color-ink)] bg-white shrink-0"
             >
               <motion.span animate={open ? { rotate: 45, y: 7 }  : { rotate: 0, y: 0 }}  transition={{ duration: 0.2 }} className="block w-[15px] h-[1.5px] bg-[var(--color-ink)] rounded-full origin-center" />
               <motion.span animate={open ? { opacity: 0 }        : { opacity: 1 }}        transition={{ duration: 0.15 }} className="block w-[15px] h-[1.5px] bg-[var(--color-ink)] rounded-full" />
@@ -183,10 +154,6 @@ function Nav() {
                       className="block text-[14px] font-medium text-[var(--color-ink-muted)] hover:text-[var(--color-ink)] hover:bg-[var(--color-surface)] px-4 py-2.5 transition-colors">
                       {t.nav.portfolio}
                     </Link>
-                    <div className="border-t border-[var(--color-border)] mt-1 px-4 pt-2.5 pb-3">
-                      <span className="text-[10px] font-semibold text-[var(--color-ink-muted)] uppercase tracking-wider block mb-2">{t.nav.animation}</span>
-                      <AnimToggle on={on} set={set} />
-                    </div>
                   </div>
                 </motion.div>
               )}
@@ -263,14 +230,14 @@ function Hero({
   headline,
   subheadline,
 }: HeroProps) {
-  const { on } = useContext(AnimContext)
+  const prefersReducedMotion = useReducedMotion()
   const t = useT()
   return (
     <section className="relative w-full min-h-screen pt-[60px] mobile-landscape:min-h-0 mobile-landscape:py-8 overflow-hidden flex flex-col items-center justify-center">
       <AuroraBackground />
-      {/* Mouse-follow parallax elements — toggled via AnimContext */}
+      {/* Mouse-follow decoration */}
       <AnimatePresence>
-        {on && (
+        {!prefersReducedMotion && (
           <motion.div
             key="parallax"
             className="absolute inset-0 pointer-events-none hidden md:block mobile-landscape:hidden"
@@ -321,14 +288,18 @@ function Hero({
                   {t.hero.rotatePrefix}
                 </motion.span>
               )}
-              <TextRotate
-                texts={t.hero.rotatingWords}
-                mainClassName="overflow-hidden text-[var(--color-blue)] py-0 pb-1"
-                staggerDuration={0.04}
-                staggerFrom="last"
-                rotationInterval={2800}
-                transition={{ type: "spring", damping: 30, stiffness: 400 }}
-              />
+              {prefersReducedMotion ? (
+                <span className="text-[var(--color-blue)]">{t.hero.rotatingWords[0]}</span>
+              ) : (
+                <TextRotate
+                  texts={t.hero.rotatingWords}
+                  mainClassName="overflow-hidden text-[var(--color-blue)] py-0 pb-1"
+                  staggerDuration={0.04}
+                  staggerFrom="last"
+                  rotationInterval={2800}
+                  transition={{ type: "spring", damping: 30, stiffness: 400 }}
+                />
+              )}
               {t.hero.rotateSuffix && (
                 <motion.span layout transition={{ type: "spring", damping: 30, stiffness: 400 }}>
                   {t.hero.rotateSuffix}
@@ -479,6 +450,197 @@ function WhyVnbuildr() {
   )
 }
 
+const enquiryLoopDuration = 11200
+const enquiryDemoSteps = [
+  {
+    label: "Website enquiry",
+    text: "Hi! Can I get a quote to replace my kitchen cabinets and worktop? I’m in Petaling Jaya.",
+    time: "09:14",
+    typingAt: 180,
+    sentAt: 1300,
+  },
+  {
+    label: "Owner · Draft reviewed and sent",
+    text: "Hi Jamie! Could you send two photos of the kitchen? I’m nearby Thursday and can stop by at 10 am or 2 pm.",
+    time: "09:16",
+    typingAt: 2800,
+    sentAt: 4200,
+    outgoing: true,
+  },
+  {
+    label: "Jamie",
+    text: "Thursday at 10 works. I’ll send the photos when I get home this evening.",
+    time: "09:18",
+    typingAt: 5200,
+    sentAt: 6250,
+  },
+  {
+    label: "Owner · Visit confirmed",
+    text: "Great, I’ve booked you in for Thursday at 10 am. I’ll measure the kitchen and bring a few worktop samples.",
+    time: "09:19",
+    typingAt: 7200,
+    sentAt: 8200,
+    outgoing: true,
+  },
+]
+const enquiryInboxSteps = [
+  { label: "Enquiry saved", at: enquiryDemoSteps[0].sentAt },
+  { label: "Owner notified", at: 1850 },
+  { label: "Draft reply ready", at: 2450 },
+]
+const enquiryCues = [...new Set([
+  0,
+  ...enquiryDemoSteps.flatMap(({ typingAt, sentAt }) => [typingAt, sentAt]),
+  ...enquiryInboxSteps.map(({ at }) => at),
+])].sort((a, b) => a - b)
+
+function EnquiryDemo() {
+  const prefersReducedMotion = useReducedMotion()
+  const phoneRef = useRef<HTMLDivElement>(null)
+  const inboxRef = useRef<HTMLDivElement>(null)
+  const phoneInView = useInView(phoneRef, { amount: 0.25 })
+  const inboxInView = useInView(inboxRef, { amount: 0.25 })
+  const animateChat = !prefersReducedMotion && (phoneInView || inboxInView)
+  const [elapsed, setElapsed] = useState(0)
+  const completedInboxSteps = animateChat
+    ? enquiryInboxSteps.filter(({ at }) => elapsed >= at).length
+    : enquiryInboxSteps.length
+
+  useEffect(() => {
+    if (!animateChat) return
+
+    let timer: number
+    function playCue(index: number) {
+      setElapsed(enquiryCues[index])
+      const next = enquiryCues[index + 1] ?? enquiryLoopDuration
+      timer = window.setTimeout(
+        () => playCue((index + 1) % enquiryCues.length),
+        next - enquiryCues[index],
+      )
+    }
+
+    timer = window.setTimeout(() => playCue(0), 0)
+    return () => window.clearTimeout(timer)
+  }, [animateChat])
+
+  return (
+    <section
+      id="automation-demo"
+      aria-labelledby="automation-demo-heading"
+      className="mt-14 grid items-center gap-8 rounded-[var(--radius-panel)] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-8 sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(0,360px)] md:grid-rows-2 md:gap-x-10 md:gap-y-6 md:p-10"
+    >
+      <div className="px-2 sm:px-0 md:col-start-1 md:row-start-1 md:self-end">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--color-blue)]">Website + Automation</p>
+        <h3 id="automation-demo-heading" className="mb-4 max-w-[15ch] font-serif text-[clamp(28px,4vw,44px)] leading-[1.08] tracking-tight">
+          See what happens after an enquiry.
+        </h3>
+        <p className="max-w-[38ch] text-[15px] leading-relaxed text-[var(--color-ink-muted)]">
+          Your website saves the request, lets you know it came in, and prepares a reply you can review and send.
+        </p>
+      </div>
+
+      <div ref={phoneRef} className="relative mx-auto w-full min-w-0 max-w-[304px] rounded-[44px] border border-[#797d83] bg-linear-to-br from-[#babec4] via-[#36393e] to-[#767a80] p-[3px] shadow-[0_18px_35px_-19px_#10182870] md:col-start-2 md:row-span-2 md:row-start-1">
+        <div aria-hidden="true">
+          <span className="absolute -left-[3px] top-[15%] h-4 w-[3px] rounded-l-sm bg-[#55595f]" />
+          <span className="absolute -left-[3px] top-[21%] h-8 w-[3px] rounded-l-sm bg-[#55595f]" />
+          <span className="absolute -left-[3px] top-[28%] h-8 w-[3px] rounded-l-sm bg-[#55595f]" />
+          <span className="absolute -right-[3px] top-[23%] h-12 w-[3px] rounded-r-sm bg-[#55595f]" />
+          <span className="absolute -right-[3px] top-[48%] h-6 w-[3px] rounded-r-sm bg-[#55595f]" />
+        </div>
+        <div className="relative flex aspect-[10/21] min-w-0 flex-col overflow-hidden rounded-[40px] border-[4px] border-[#101114] bg-[#eee7dc] bg-[radial-gradient(circle,#ded3c4_1px,transparent_1px)] bg-size-[13px_13px]">
+        <div className="relative flex h-11 shrink-0 items-start justify-center bg-[#164e41] pt-2.5" aria-hidden="true">
+          <span className="flex h-[18px] w-[70px] items-center justify-end rounded-full bg-[#101114] pr-1.5">
+            <span className="size-2 rounded-full bg-[#181b24] shadow-[inset_0_0_2px_#414d7b]" />
+          </span>
+        </div>
+        <div className="flex items-center gap-2.5 border-b border-[#123f35] bg-[#164e41] px-3 pb-3 pt-1 text-white sm:px-4">
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#d4f0de] text-sm font-semibold text-[#164e41]" aria-hidden="true">J</span>
+          <div>
+            <p className="text-sm font-semibold">Jamie</p>
+            <p className="text-xs text-[#d4e8df]">Kitchen renovation enquiry · Demo</p>
+          </div>
+        </div>
+
+        <ol className="space-y-2.5 px-3 py-4 sm:px-4" aria-label="Example enquiry steps">
+          {enquiryDemoSteps.map(({ label, text, time, typingAt, sentAt, outgoing }) => {
+            const sent = !animateChat || elapsed >= sentAt
+            const typing = !sent && elapsed >= typingAt
+
+            return (
+              <li key={label} className="relative">
+                <motion.div
+                  initial={false}
+                  animate={{ opacity: sent ? 1 : 0, y: sent ? 0 : 4 }}
+                  transition={{ duration: animateChat && sent ? 0.18 : 0 }}
+                  className={`rounded-2xl border px-3 py-2 shadow-sm motion-reduce:transform-none! motion-reduce:opacity-100! ${outgoing ? "ml-5 rounded-tr-sm border-[#c8dfb9] bg-[#dcf4ce]" : "mr-5 rounded-tl-sm border-[#e3dcd2] bg-white"}`}
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+                    <p className="text-[11px] font-semibold">{label}</p>
+                    <time dateTime={time} className="text-[10px] tabular-nums text-[#575b51]">{time}</time>
+                  </div>
+                  <p className="mt-0.5 text-[13px] leading-snug">{text}</p>
+                </motion.div>
+                {typing && (
+                  <div
+                    aria-hidden="true"
+                    data-typing-indicator=""
+                    className={`absolute top-0 flex h-8 items-center gap-1.5 rounded-full border px-3 shadow-sm motion-reduce:hidden ${outgoing ? "right-0 border-[#c8dfb9] bg-[#dcf4ce] text-[#376a45]" : "left-0 border-[#e3dcd2] bg-white text-[#625b51]"}`}
+                  >
+                    {[0, 1, 2].map(dot => (
+                      <motion.span
+                        key={dot}
+                        className="size-1.5 rounded-full bg-current"
+                        animate={{ y: [0, -3, 0], opacity: [0.45, 1, 0.45] }}
+                        transition={{ duration: 0.65, delay: dot * 0.12, repeat: Infinity, ease: "easeInOut" }}
+                      />
+                    ))}
+                  </div>
+                )}
+              </li>
+            )
+          })}
+        </ol>
+        <div className="mt-auto flex shrink-0 justify-center pb-2.5 pt-2" aria-hidden="true">
+          <span className="h-1 w-20 rounded-full bg-[#15171b]" />
+        </div>
+        </div>
+      </div>
+      <div
+        ref={inboxRef}
+        role="group"
+        aria-labelledby="enquiry-inbox-heading"
+        className="mx-auto w-full max-w-[410px] rounded-[var(--radius-panel)] border border-white/90 bg-white/55 p-4 shadow-[0_12px_28px_-20px_#10182855] ring-1 ring-slate-900/8 backdrop-blur-sm sm:p-5 md:col-start-1 md:row-start-2 md:mx-0 md:self-start"
+      >
+        <h4 id="enquiry-inbox-heading" className="text-sm font-semibold">Enquiry inbox</h4>
+        <p className="mt-1 text-[13px] text-[var(--color-ink-muted)]">Jamie · Kitchen renovation quote</p>
+        <ol className="mt-4 space-y-1" aria-label="Enquiry status">
+          {enquiryInboxSteps.map(({ label }, index) => {
+            const done = index < completedInboxSteps
+            const current = animateChat && index === completedInboxSteps - 1
+
+            return (
+              <li
+                key={label}
+                aria-current={current ? "step" : undefined}
+                className={`flex items-center gap-2.5 rounded-[var(--radius-control)] px-2.5 py-2 text-[13px] font-medium transition-colors motion-reduce:transition-none ${current ? "bg-blue-100/75 text-blue-900" : "text-[var(--color-ink)]"}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`grid size-4 shrink-0 place-items-center rounded-full border text-[10px] leading-none ${done ? "border-blue-200 bg-blue-100 text-blue-800" : "border-slate-400/65"}`}
+                >
+                  {done ? "✓" : ""}
+                </span>
+                {label}
+                <span className="sr-only">{done ? " (complete)" : " (pending)"}</span>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
 // ─── Pricing ──────────────────────────────────────────────────────────────────
 function Pricing() {
   const packages = [
@@ -583,6 +745,7 @@ function Pricing() {
           </a>
         </FadeUp>
 
+        <EnquiryDemo />
       </div>
     </section>
   )
@@ -601,7 +764,7 @@ function OtherNeeds() {
           </h2>
         </FadeUp>
         <FadeUp delay={0.08}>
-          <div className="grid md:grid-cols-2 rounded-lg border border-[var(--color-border)] bg-white overflow-hidden divide-y md:divide-y-0 md:divide-x divide-[var(--color-border)]">
+          <div className="grid md:grid-cols-2 rounded-[var(--radius-panel)] border border-[var(--color-border)] bg-white overflow-hidden divide-y md:divide-y-0 md:divide-x divide-[var(--color-border)]">
             <div id="free-review" className="p-6 md:p-8 flex h-full flex-col">
               <p className="text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--color-blue)] mb-2">My current website needs improvement</p>
               <h3 className="font-serif text-[24px] tracking-tight mb-3">Get a free 5-point website review</h3>
@@ -670,7 +833,7 @@ function HowItWorks() {
               transition={{ type: "spring", stiffness: 260, damping: 32, delay: i * 0.1 }}
               whileHover={{ y: -4, transition: { type: "spring", stiffness: 340, damping: 34 } }}
             >
-              <div className="w-9 h-9 rounded bg-[var(--color-surface)] border-2 border-[var(--color-ink)] shadow-[2px_2px_0_var(--color-ink)] flex items-center justify-center text-[13px] font-semibold text-[var(--color-ink)] mb-5">
+              <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--color-surface)] border-2 border-[var(--color-ink)] shadow-[2px_2px_0_var(--color-ink)] flex items-center justify-center text-[13px] font-semibold text-[var(--color-ink)] mb-5">
                 {num}
               </div>
               <h3 className="text-[18px] font-semibold tracking-tight mb-2">{title}</h3>
@@ -687,51 +850,8 @@ function HowItWorks() {
   );
 }
 
-// ─── Testimonials ─────────────────────────────────────────────────────────────
-function Testimonials() {
-  const t = useT()
-  return (
-    <section className="py-16 md:py-20 px-6 bg-[var(--color-surface)]">
-      <div className="max-w-[1100px] mx-auto">
-        <FadeUp className="mb-10">
-          <p className="text-[12px] font-semibold tracking-[0.1em] uppercase text-[var(--color-ink-muted)] mb-4">
-            {t.testimonials.label}
-          </p>
-          <h2 className="font-serif text-[clamp(30px,4vw,46px)] font-normal tracking-tight leading-[1.1]">
-            {t.testimonials.heading}
-          </h2>
-        </FadeUp>
-
-        <FadeUp delay={0.1}>
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
-            {t.testimonials.items.map(({ quote, role, initials }) => (
-              <motion.div key={role} className="neo-card bg-white p-6 md:p-8 flex flex-col gap-5"
-                whileHover={{ y: -4, transition: { type: "spring", stiffness: 340, damping: 34 } }}
-              >
-                <svg width="28" height="20" viewBox="0 0 28 20" fill="none" aria-hidden="true">
-                  <path d="M0 20V12.4C0 9.06667 0.8 6.2 2.4 3.8C4.06667 1.4 6.46667 0.2 9.6 0.2L10.6 2C8.6 2.53333 7 3.66667 5.8 5.4C4.66667 7.06667 4.1 8.93333 4.1 11H9.6V20H0ZM18 20V12.4C18 9.06667 18.8 6.2 20.4 3.8C22.0667 1.4 24.4667 0.2 27.6 0.2L28 2C26 2.53333 24.4 3.66667 23.2 5.4C22.0667 7.06667 21.5 8.93333 21.5 11H27V20H18Z" fill="var(--color-blue)" opacity="0.25"/>
-                </svg>
-                <p className="text-[14px] text-[var(--color-ink-muted)] leading-[1.8] flex-1">{quote}</p>
-                <div className="flex items-center gap-3 pt-4 border-t border-[var(--color-border)]">
-                  <div className="w-9 h-9 rounded-full bg-[#eef3ff] border-2 border-[var(--color-blue)] flex items-center justify-center text-[11px] font-bold text-[var(--color-blue)] shrink-0">
-                    {initials}
-                  </div>
-                  <p className="text-[13px] font-semibold text-[var(--color-ink)]">{role}</p>
-                </div>
-                <Link href="/portfolio" className="text-[12px] font-semibold text-[var(--color-blue)] hover:underline">
-                  View project →
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </FadeUp>
-      </div>
-    </section>
-  )
-}
-
 // ─── Contact form ─────────────────────────────────────────────────────────────
-const FIELD = "w-full bg-white/[0.08] border-2 border-white/20 rounded px-4 py-3 text-white text-[14px] placeholder:text-white/30 outline-none focus:border-white/50 transition-colors"
+const FIELD = "w-full bg-white/[0.08] border-2 border-white/20 rounded-[var(--radius-control)] px-4 py-3 text-white text-[14px] placeholder:text-white/30 outline-none focus:border-white/50 transition-colors"
 const LABEL = "block text-[13px] font-medium text-white/55 mb-2"
 
 function ContactForm() {
@@ -1046,8 +1166,6 @@ function FAQ() {
 
 // ─── Page root ────────────────────────────────────────────────────────────────
 export default function Home() {
-  const [animOn, setAnimOn] = useState(true)
-
   const [showTop, setShowTop] = useState(false)
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 400)
@@ -1056,7 +1174,7 @@ export default function Home() {
   }, [])
 
   return (
-    <AnimContext.Provider value={{ on: animOn, set: setAnimOn }}>
+    <MotionConfig reducedMotion="user">
       <Nav />
       <main>
         <Hero />
@@ -1065,7 +1183,6 @@ export default function Home() {
         <WhyVnbuildr />
         <Pricing />
         <OtherNeeds />
-        <Testimonials />
         <About />
         <FAQ />
         <CtaSection />
@@ -1090,6 +1207,6 @@ export default function Home() {
         )}
       </AnimatePresence>
       <FooterSection />
-    </AnimContext.Provider>
+    </MotionConfig>
   );
 }

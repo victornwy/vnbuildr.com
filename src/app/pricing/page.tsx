@@ -200,7 +200,7 @@ export default function PricingPage() {
 
             {/* All-plans inclusions */}
             <motion.div
-              className="mt-5 px-5 py-4 rounded-lg border border-[var(--color-border)] bg-white"
+              className="mt-5 px-5 py-4 rounded-[var(--radius-panel)] border border-[var(--color-border)] bg-white"
             >
               <p className="text-[11px] font-bold tracking-[0.08em] uppercase text-[var(--color-ink-muted)] mb-3">Included in every website package</p>
               <div className="grid grid-cols-2 gap-x-4 gap-y-2.5">
@@ -223,7 +223,7 @@ export default function PricingPage() {
                 Choose how much ongoing help you need. New pages, redesigns, paid tools, and hosting are quoted separately.
               </p>
 
-              <div className="rounded-lg border border-[var(--color-border)] overflow-hidden">
+              <div className="rounded-[var(--radius-panel)] border border-[var(--color-border)] overflow-hidden">
                 <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 divide-x-0 lg:divide-x divide-[var(--color-border)]">
                   {maintenance.map(({ plan, price, description, features, featured }) => (
                     <div key={plan} className={`flex flex-col p-4 md:p-7 ${featured ? "bg-[var(--color-surface)]" : "bg-white"}`}>
@@ -259,7 +259,7 @@ export default function PricingPage() {
 
             {/* Other Services */}
             <SectionHeading eyebrow="Other services" title="Already have a site," accent="or need more than a build?" />
-            <div className="mb-16 rounded-lg border border-[var(--color-border)] overflow-hidden bg-white">
+            <div className="mb-16 rounded-[var(--radius-panel)] border border-[var(--color-border)] overflow-hidden bg-white">
               <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[var(--color-border)]">
                 {otherServices.map(service => (
                   <motion.div

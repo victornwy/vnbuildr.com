@@ -13,6 +13,8 @@
   --color-accent-fg: #ffffff;
   --color-tag-bg:    #f0ede8;
   --color-blue:      #2563eb;
+  --radius-panel:    22px;
+  --radius-control:  12px;
 
   /* Aurora gradient color stops */
   --white:          #ffffff;
@@ -64,13 +66,13 @@ body {
 .neo-card {
   border: 2px solid var(--color-ink);
   box-shadow: 4px 4px 0 var(--color-ink);
-  border-radius: 6px;
+  border-radius: var(--radius-panel);
 }
 
 .neo-card-blue {
   border: 2px solid var(--color-blue);
   box-shadow: 4px 4px 0 var(--color-blue);
-  border-radius: 6px;
+  border-radius: var(--radius-panel);
 }
 
 .whatsapp-glow {
@@ -78,6 +80,14 @@ body {
 }
 .whatsapp-glow:hover {
   animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-aurora,
+  .animate-aurora::after,
+  .whatsapp-glow {
+    animation: none;
+  }
 }
 
 .blog-prose h1 {
@@ -132,11 +142,12 @@ body {
 
 .blog-prose table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   margin-bottom: 28px;
   font-size: 14px;
   border: 1px solid var(--color-border);
-  border-radius: 6px;
+  border-radius: var(--radius-panel);
   overflow: hidden;
 }
 
@@ -155,6 +166,10 @@ body {
 
 .blog-prose td {
   color: var(--color-ink-muted);
+}
+
+.blog-prose tbody tr:last-child td {
+  border-bottom: 0;
 }
 
 .blog-prose hr {
